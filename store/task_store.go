@@ -12,9 +12,9 @@ func GetAllTasks() []models.Task {
 }
 
 func GetTaskByID(id int) *models.Task {
-	for _, t := range Tasks {
+	for i, t := range Tasks {
 		if t.ID == id {
-			return &t
+			return &Tasks[i]
 		}
 	}
 	return nil
@@ -30,4 +30,17 @@ func DeleteTask(id int) {
 			Tasks = append(Tasks[:i], Tasks[i+1:]...)
 		}
 	}
+}
+
+func UpdateTask(id int, updated models.Task) *models.Task {
+	for i, t := range Tasks {
+		if t.ID == id {
+			if updated.Title != "" {
+				Tasks[i].Title = updated.Title
+			}
+			Tasks[i].Done = updated.Done
+			return &Tasks[i]
+		}
+	}
+	return nil
 }
